@@ -40,8 +40,8 @@ const MeetPartners = () => {
       <div className="container mx-auto text-center">
         <motion.h2
           initial={{ opacity: 0, x:900 }}
-          animate={{ opacity: 1 , x:450}}
-          transition={{ duration: 1.5}}
+          animate={{ opacity: 1 , x:0}}
+          transition={{ duration: 2}}
           whileInView={{x:0}}
           className="text-3xl font-bold mb-8"
         >

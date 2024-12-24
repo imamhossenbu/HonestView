@@ -6,6 +6,7 @@ import SignUp from "../Pages/signUp";
 import Services from "../Pages/Services";
 import AddServices from "../Pages/AddServices";
 import MyReviews from "../Pages/MyReviews";
+import PrivateRoute from "./PrivateRoute";
 
 
 
@@ -28,15 +29,15 @@ export const Router = createBrowserRouter([
         },
         {
           path:'services',
-          element:<Services></Services>
+          element:<PrivateRoute><Services></Services></PrivateRoute>
         },
         {
           path:'/add-service',
-          element:<AddServices></AddServices>
+          element:<PrivateRoute><AddServices></AddServices></PrivateRoute>
         },
         {
           path:'/my-reviews',
-          element:<MyReviews></MyReviews>
+          element:<PrivateRoute><MyReviews></MyReviews></PrivateRoute>
         }
       ]
     },
