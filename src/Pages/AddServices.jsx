@@ -28,6 +28,7 @@ const AddServices = () => {
         .then(res => {
             if(res.data.insertedId){
                 toast.success("Service added successfully!");
+                formData.reset();
             }
             else{
                 toast.error('Failed To add service.Try again.')
