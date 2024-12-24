@@ -9,7 +9,7 @@ const Root = () => {
             <section>
                 <Navbar />
             </section>
-            <section className="flex-1">
+            <section className="flex-1 bg-gray-100">
                 <Outlet />
             </section>
             <section>

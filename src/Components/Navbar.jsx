@@ -48,12 +48,12 @@ const Navbar = () => {
                     {!user ? (
                         <>
                             <button className="btn btn-secondary">
-                                <NavLink to="/login" className={getNavLinkClass}>
+                                <NavLink to="/login">
                                     Login
                                 </NavLink>
                             </button>
                             <button className="btn btn-primary">
-                                <NavLink to="/register" className={getNavLinkClass}>
+                                <NavLink to="/register">
                                     Register
                                 </NavLink>
                             </button>
@@ -112,10 +112,10 @@ const Navbar = () => {
                         </NavLink>
                         {!user ? (
                             <>
-                                <NavLink to="/login" className={getNavLinkClass}>
+                                <NavLink to="/login" >
                                     Login
                                 </NavLink>
-                                <NavLink to="/register" className={getNavLinkClass}>
+                                <NavLink to="/register">
                                     Register
                                 </NavLink>
                             </>
