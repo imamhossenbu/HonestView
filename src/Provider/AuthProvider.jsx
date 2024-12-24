@@ -10,6 +10,7 @@ import {
 import { createContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { auth } from "../../firebase.config";
+import { toast } from "react-toastify";
 
 
 export const AuthContext = createContext();
