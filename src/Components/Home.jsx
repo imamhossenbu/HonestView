@@ -1,9 +1,10 @@
 import React from 'react';
+import MeetPartners from './MeetPartners';
 
 const Home = () => {
     return (
-        <div>
-            <h3>This is home component...</h3>
+        <div className='bg-gray-100'>
+            <MeetPartners></MeetPartners>
         </div>
     );
 };
