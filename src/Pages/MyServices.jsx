@@ -29,14 +29,6 @@ const MyServices = () => {
 
 
     const handleDelete = (id) => {
-        // if (window.confirm('Are you sure you want to delete this service?')) {
-        //     axios
-        //         .delete(`http://localhost:3000/services/${id}`)
-        //         .then(() => {
-        //             setServices(services.filter((service) => service._id !== id));
-        //         })
-        //         .catch((err) => console.error(err));
-        // }
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",

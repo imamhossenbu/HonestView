@@ -2,6 +2,8 @@ import React from 'react';
 import MeetPartners from './MeetPartners';
 import Banner from './Banner';
 import FeaturedServices from './FeaturedServices';
+import CallToAction from './CallToAction';
+import About from './About';
 
 
 const Home = () => {
@@ -11,6 +13,8 @@ const Home = () => {
             <Banner></Banner>
             <FeaturedServices></FeaturedServices>
             <MeetPartners></MeetPartners>
+            <About></About>
+            <CallToAction></CallToAction>
         </div>
     );
 };
