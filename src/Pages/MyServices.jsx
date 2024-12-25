@@ -3,11 +3,12 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 import { AuthContext } from '../Provider/AuthProvider';
-import { useLoaderData } from 'react-router-dom';
+import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
+
 
 const MyServices = () => {
-    // const services = useLoaderData();
-    const { user } = useContext(AuthContext); 
+    const { user } = useContext(AuthContext);
     const [services, setServices] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedService, setSelectedService] = useState(null);
@@ -24,18 +25,44 @@ const MyServices = () => {
                 .catch((err) => console.error(err));
         }
     }, [user?.email]);
-    
+
 
 
     const handleDelete = (id) => {
-        if (window.confirm('Are you sure you want to delete this service?')) {
-            axios
-                .delete(`http://localhost:3000/services/${id}`)
-                .then(() => {
-                    setServices(services.filter((service) => service._id !== id));
-                })
-                .catch((err) => console.error(err));
-        }
+        // if (window.confirm('Are you sure you want to delete this service?')) {
+        //     axios
+        //         .delete(`http://localhost:3000/services/${id}`)
+        //         .then(() => {
+        //             setServices(services.filter((service) => service._id !== id));
+        //         })
+        //         .catch((err) => console.error(err));
+        // }
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios.delete(`http://localhost:3000/services/${id}`)
+                    .then((data) => {
+                        if (data.deletedCount > 0) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your favorite has been deleted.",
+                                icon: "success",
+                            });
+                            setServices((prev) => prev.filter((service) => service._id !== _id));
+                        } else {
+                            toast.error("Failed to delete the favorite movie.");
+                        }
+                    })
+                    .catch((err) => toast.error("An error occurred. Please try again."));
+            }
+        });
     };
 
 
@@ -119,12 +146,13 @@ const MyServices = () => {
                                 e.preventDefault();
                                 const formData = new FormData(e.target);
                                 const updatedService = {
+                                    serviceImage: formData.get('serviceImage'),
                                     serviceTitle: formData.get('serviceTitle'),
-                                    category: formData.get('category'),
+                                    description: formData.get('description'),
                                     price: parseFloat(formData.get('price')),
                                 };
                                 axios
-                                    .put(`http://localhost:3000/services/${selectedService._id}`, updatedService)
+                                    .put(`http://localhost:3000/updateServices/${selectedService._id}`, updatedService)
                                     .then(() => {
                                         setServices((prevServices) =>
                                             prevServices.map((service) =>
@@ -133,11 +161,21 @@ const MyServices = () => {
                                                     : service
                                             )
                                         );
+                                        toast.success('Service Updated Successfully.')
                                         setSelectedService(null);
                                     })
                                     .catch((err) => console.error(err));
                             }}
                         >
+                            <div className="mb-4">
+                                <label className="block text-gray-700">Service Image</label>
+                                <input
+                                    type="text"
+                                    name="serviceImage"
+                                    defaultValue={selectedService.serviceImage}
+                                    className="w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                />
+                            </div>
                             <div className="mb-4">
                                 <label className="block text-gray-700">Title</label>
                                 <input
@@ -148,13 +186,12 @@ const MyServices = () => {
                                 />
                             </div>
                             <div className="mb-4">
-                                <label className="block text-gray-700">Category</label>
-                                <input
-                                    type="text"
-                                    name="category"
-                                    defaultValue={selectedService.category}
+                                <label className="block text-gray-700">Description</label>
+                                <textarea
+                                    name="description"
+                                    defaultValue={selectedService.description}
                                     className="w-full px-3 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-                                />
+                                ></textarea>
                             </div>
                             <div className="mb-4">
                                 <label className="block text-gray-700">Price</label>
@@ -184,6 +221,7 @@ const MyServices = () => {
                     </motion.div>
                 </div>
             )}
+
         </div>
     );
 };
