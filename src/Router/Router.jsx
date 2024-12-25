@@ -7,6 +7,8 @@ import Services from "../Pages/Services";
 import AddServices from "../Pages/AddServices";
 import MyReviews from "../Pages/MyReviews";
 import PrivateRoute from "./PrivateRoute";
+import ServiceDetails from "../Pages/ServiceDetails";
+import MyServices from "../Pages/MyServices";
 
 
 
@@ -38,6 +40,15 @@ export const Router = createBrowserRouter([
         {
           path:'/my-reviews',
           element:<PrivateRoute><MyReviews></MyReviews></PrivateRoute>
+        },
+        {
+          path:'/service-details/:id',
+          element:<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>,
+          loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
+        },
+        {
+          path:'/my-services',
+          element:<PrivateRoute><MyServices></MyServices></PrivateRoute>
         }
       ]
     },

@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 const Services = () => {
     const [services, setServices] = useState([]);
+    const navigate = useNavigate(); // Initialize navigate
 
     useEffect(() => {
         axios
-            .get('http://localhost:3000/servicesAll') // Replace with your actual API endpoint
+            .get('http://localhost:3000/servicesAll')
             .then((res) => setServices(res.data))
             .catch((err) => console.error(err));
     }, []);
@@ -42,7 +44,7 @@ const Services = () => {
                                     ${service.price}
                                 </span>
                                 <button
-                                    onClick={() => navigate(`/services/${service._id}`)}
+                                    onClick={() => navigate(`/service-details/${service._id}`)} // Correctly use navigate
                                     className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
                                 >
                                     See Details

@@ -39,6 +39,9 @@ const Navbar = () => {
                             <NavLink to="/my-reviews" className={getNavLinkClass}>
                                 My Reviews
                             </NavLink>
+                            <NavLink to="/my-services" className={getNavLinkClass}>
+                                My Services 
+                            </NavLink>
                         </>
                     )}
                 </div>
@@ -126,6 +129,9 @@ const Navbar = () => {
                                 </NavLink>
                                 <NavLink to="/my-reviews" className={getNavLinkClass}>
                                     My Reviews
+                                </NavLink>
+                                <NavLink to="/my-services" className={getNavLinkClass}>
+                                    My Services 
                                 </NavLink>
                                 <div className="flex items-center space-x-2">
                                     <img
