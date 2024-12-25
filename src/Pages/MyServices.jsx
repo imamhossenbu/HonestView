@@ -3,19 +3,28 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 import { AuthContext } from '../Provider/AuthProvider';
+import { useLoaderData } from 'react-router-dom';
 
 const MyServices = () => {
+    // const services = useLoaderData();
     const { user } = useContext(AuthContext); 
     const [services, setServices] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedService, setSelectedService] = useState(null);
+    console.log(user.email);
 
     useEffect(() => {
-        axios
-            .get(`http://localhost:3000/services?userEmail=${user.email}`)
-            .then((res) => setServices(res.data))
-            .catch((err) => console.error(err));
-    }, [user]);
+        if (user?.email) {
+            axios
+                .get(`http://localhost:3000/servicesByEmail?email=${user.email}`)
+                .then((res) => {
+                    console.log(res.data);
+                    setServices(res.data);
+                })
+                .catch((err) => console.error(err));
+        }
+    }, [user?.email]);
+    
 
 
     const handleDelete = (id) => {

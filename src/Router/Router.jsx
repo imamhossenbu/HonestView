@@ -48,7 +48,8 @@ export const Router = createBrowserRouter([
         },
         {
           path:'/my-services',
-          element:<PrivateRoute><MyServices></MyServices></PrivateRoute>
+          element:<PrivateRoute><MyServices></MyServices></PrivateRoute>,
+        // loader:({params})=>fetch(`http://localhost:3000/services/${params.email}`)
         }
       ]
     },
