@@ -20,7 +20,7 @@ const Navbar = () => {
             <div className="container mx-auto flex items-center justify-between px-4 py-3">
                 {/* Logo */}
                 <div className="text-xl font-bold">
-                    <NavLink to="/">MyLogo</NavLink>
+                    <NavLink to="/">HonestView</NavLink>
                 </div>
 
                 {/* Desktop Menu */}

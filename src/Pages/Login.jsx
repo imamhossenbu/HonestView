@@ -31,7 +31,7 @@ const Login = () => {
                 toast.success('Log in Successful.', { position: "top-center" });
                 navigate(location.state?.from || '/');
             })
-            .catch((err) => setError(err.message));
+            .catch((err) => toast.error(err.message));
     };
 
     // Google login handler

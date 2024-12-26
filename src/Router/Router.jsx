@@ -9,6 +9,7 @@ import MyReviews from "../Pages/MyReviews";
 import PrivateRoute from "./PrivateRoute";
 import ServiceDetails from "../Pages/ServiceDetails";
 import MyServices from "../Pages/MyServices";
+import ErrorPage from "../Pages/ErrorPage";
 
 
 
@@ -16,6 +17,7 @@ export const Router = createBrowserRouter([
     {
       path: "/",
       element: <Root></Root>,
+      errorElement:<ErrorPage></ErrorPage>,
       children:[
         {
           path:'/',

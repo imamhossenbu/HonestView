@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AuthContext } from '../Provider/AuthProvider';
 import Rating from 'react-rating'; 
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import Swal from 'sweetalert2';
 
 const ServiceDetails = () => {
   const service = useLoaderData();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const [reviews, setReviews] = useState([]);
   const [reviewText, setReviewText] = useState('');
@@ -45,6 +47,8 @@ const ServiceDetails = () => {
           setRating(0);
         }
         toast.success('Review Added Successfully.')
+        navigate('/services')
+        
       })
       .catch((err) => console.error(err));
   };

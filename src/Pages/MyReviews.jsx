@@ -14,10 +14,7 @@ const MyReviews = () => {
         if (user?.email) {
             axios
                 .get(`http://localhost:3000/reviewsByEmail?email=${user.email}`)
-                .then((res) => {
-                    console.log(res.data);
-                    setReviews(res.data)
-                })
+                .then((res) => setReviews(res.data))
                 .catch((err) => console.error(err));
         }
     }, [user?.email]);
@@ -71,38 +68,65 @@ const MyReviews = () => {
     return (
         <div className="max-w-6xl mx-auto p-4 my-10">
             <h2 className="text-3xl font-bold text-center mb-6">My Reviews</h2>
-            <motion.div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
-            >
-                {reviews.map((review) => (
+            
+            {reviews.length > 0 ? (
+                <motion.div
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1 }}
+                >
+                    {reviews.map((review) => (
+                        <motion.div
+                            key={review._id}
+                            className="p-4 bg-white shadow-md rounded-lg"
+                            whileHover={{ scale: 1.05 }}
+                        >
+                            <h3 className="text-xl font-semibold mb-2">{review.serviceDetails.serviceTitle}</h3>
+                            <p className="text-gray-700 mb-4">{review.reviewText}</p>
+                            <p className="text-yellow-500">Rating: {review.rating} / 5</p>
+                            <div className="flex space-x-4 mt-4">
+                                <button
+                                    onClick={() => setSelectedReview(review)}
+                                    className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                                >
+                                    Update
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(review._id)}
+                                    className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </motion.div>
+                    ))}
+                </motion.div>
+            ) : (
+                <div className="text-center mt-10">
                     <motion.div
-                        key={review._id}
-                        className="p-4 bg-white shadow-md rounded-lg"
-                        whileHover={{ scale: 1.05 }}
+                        className="inline-block"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5 }}
                     >
-                        <h3 className="text-xl font-semibold mb-2">{review.serviceDetails.serviceTitle}</h3>
-                        <p className="text-gray-700 mb-4">{review.reviewText}</p>
-                        <p className="text-yellow-500">Rating: {review.rating} / 5</p>
-                        <div className="flex space-x-4 mt-4">
+                        <h3 className="text-2xl font-semibold text-gray-600">
+                            No reviews available!
+                        </h3>
+                        <p className="text-gray-500 mt-2">
+                            You haven’t added any reviews yet. Start exploring and sharing your thoughts!
+                        </p>
+                        <div className="mt-4">
                             <button
-                                onClick={() => setSelectedReview(review)}
-                                className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                                onClick={() => window.location.replace('/services')} // Replace with your route
+                                className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
                             >
-                                Update
-                            </button>
-                            <button
-                                onClick={() => handleDelete(review._id)}
-                                className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
-                            >
-                                Delete
+                                Explore Services
                             </button>
                         </div>
                     </motion.div>
-                ))}
-            </motion.div>
+                </div>
+            )}
 
             {/* Update Modal */}
             {selectedReview && (

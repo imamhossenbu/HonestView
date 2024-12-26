@@ -5,9 +5,11 @@ import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
 
 
 const MyServices = () => {
+    const navigate = useNavigate();
     const { user } = useContext(AuthContext);
     const [services, setServices] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
@@ -155,6 +157,7 @@ const MyServices = () => {
                                         );
                                         toast.success('Service Updated Successfully.')
                                         setSelectedService(null);
+                                        navigate('/services')
                                     })
                                     .catch((err) => console.error(err));
                             }}

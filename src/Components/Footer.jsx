@@ -13,7 +13,7 @@ const Footer = () => {
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
         {/* About Section */}
         <div>
-          <h2 className="text-xl font-bold text-white">MyLogo</h2>
+          <h2 className="text-xl font-bold text-white">HonestView</h2>
           <p className="mt-2 text-sm w-[80%]">
             Your go-to platform for services and reviews. Dedicated to providing the best experience for our users.
           </p>
@@ -90,7 +90,7 @@ const Footer = () => {
 
       {/* Copyright Section */}
       <div className="border-t border-gray-700 mt-6 pt-4 text-center text-sm">
-        © {new Date().getFullYear()} MyLogo. All rights reserved.
+        © {new Date().getFullYear()} HonestView. All rights reserved.
       </div>
     </footer>
   );
