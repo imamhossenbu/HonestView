@@ -2,8 +2,14 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import CountUp from 'react-countup'; // Ensure to import CountUp here
 
 const Services = () => {
+    const [stats, setStats] = useState({
+        servicesCount: 0,
+        reviewsCount: 0,
+        usersCount: 0,
+    });
     const [services, setServices] = useState([]);
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState('');
@@ -21,6 +27,18 @@ const Services = () => {
     ];
 
     useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const { data } = await axios.get('https://service-review-system-server-drab.vercel.app/count'); // Make sure this URL matches your backend
+                setStats(data);
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        };
+        fetchStats();
+    }, []);
+
+    useEffect(() => {
         const fetchAllJobs = async () => {
             try {
                 const { data } = await axios.get(`https://service-review-system-server-drab.vercel.app/servicesAll?filter=${filter}&search=${search}`);
@@ -30,14 +48,36 @@ const Services = () => {
             }
         };
         fetchAllJobs();
-    }, [filter,search]);
+    }, [filter, search]);
 
-
-    console.log(filter,search);
+    console.log(filter, search);
 
     return (
         <div className="max-w-5xl mx-auto my-20 px-4">
+
+            <div className="stats-container max-w-5xl mx-auto my-20 px-4">
+                <h2 className="text-3xl font-bold text-center mb-8">Platform Statistics</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                    {/* Services Count */}
+                    <div className="stat-item text-center p-6 bg-white shadow-md rounded-lg">
+                        <h3 className="text-xl font-semibold mb-2">Services</h3>
+                        <p className="text-2xl font-bold">
+                            <CountUp end={stats.servicesCount} duration={2} />
+                        </p>
+                    </div>
+
+                    {/* Reviews Count */}
+                    <div className="stat-item text-center p-6 bg-white shadow-md rounded-lg">
+                        <h3 className="text-xl font-semibold mb-2">Reviews</h3>
+                        <p className="text-2xl font-bold">
+                            <CountUp end={stats.reviewsCount} duration={2} />
+                        </p>
+                    </div>
+                </div>
+            </div>
             <h2 className="text-3xl font-bold text-center mb-8">Our Services</h2>
+
+            {/* Search and Filter Section */}
             <div className="flex flex-wrap gap-4 justify-between items-center mb-6">
                 <input
                     type="text"
@@ -65,6 +105,8 @@ const Services = () => {
                     ))}
                 </select>
             </div>
+
+            {/* Displaying services */}
             {services.length === 0 ? (
                 <p className="text-center text-gray-500">No services found.</p>
             ) : (
