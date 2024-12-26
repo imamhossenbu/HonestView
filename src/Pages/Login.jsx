@@ -4,6 +4,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { toast } from 'react-toastify';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useForm } from "react-hook-form";
+import { Helmet } from 'react-helmet';
 
 // Define the type for form inputs
 
@@ -47,6 +48,9 @@ const Login = () => {
 
     return (
         <div className="min-h-screen flex justify-center items-center py-10">
+            <Helmet>
+            <title>Log in - HonestView</title>
+            </Helmet>
             <div className="w-full max-w-md p-8 bg-white shadow-lg rounded-lg">
                 <h2 className="text-2xl font-bold text-center mb-6">Login</h2>
                 <form onSubmit={handleSubmit(onSubmit)}>

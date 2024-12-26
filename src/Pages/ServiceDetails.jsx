@@ -6,6 +6,7 @@ import Rating from 'react-rating';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet';
 
 const ServiceDetails = () => {
   const service = useLoaderData();
@@ -54,6 +55,10 @@ const ServiceDetails = () => {
   };
 
   return (
+    <>
+    <Helmet>
+        <title>Service Details- HonestView</title>
+    </Helmet>
     <motion.div
       className="max-w-3xl my-10 mx-auto p-6 bg-white shadow-lg rounded-lg"
       initial={{ opacity: 0, x: -100 }}
@@ -160,7 +165,9 @@ const ServiceDetails = () => {
         )}
       </div>
     </motion.div>
+    </>
   );
+  
 };
 
 export default ServiceDetails;

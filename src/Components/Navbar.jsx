@@ -16,7 +16,7 @@ const Navbar = () => {
         isActive ? "px-4 py-2 bg-blue-500 rounded-lg text-white  font-semibold" : "hover:text-gray-300";
 
     return (
-        <nav className="bg-gray-800 text-white py-1">
+        <nav className="bg-gray-800 text-white fixed top-0 left-0 w-full z-50 shadow-md">
             <div className="container mx-auto flex items-center justify-between px-4 py-3">
                 {/* Logo */}
                 <div className="text-xl font-bold">

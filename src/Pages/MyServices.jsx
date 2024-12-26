@@ -6,6 +6,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 
 
 const MyServices = () => {
@@ -66,6 +67,9 @@ const MyServices = () => {
 
     return (
         <div className="max-w-6xl mx-auto p-4 my-10">
+            <Helmet>
+            <title>My Services - HonestView</title>
+            </Helmet>
             <h2 className="text-3xl font-bold text-center mb-6">My Services</h2>
 
             {/* Search Input */}

@@ -6,7 +6,7 @@ import Footer from '../Components/Footer';
 const Root = () => {
     return (
         <div className="min-h-screen flex flex-col">
-            <section>
+            <section className='mb-16'>
                 <Navbar />
             </section>
             <section className="flex-1 bg-gray-100">
