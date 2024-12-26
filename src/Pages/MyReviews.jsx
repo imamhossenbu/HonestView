@@ -35,7 +35,7 @@ const MyReviews = () => {
         }).then((result) => {
             if (result.isConfirmed) {
                 axios
-                    .delete(`http://localhost:3000/reviews/${id}`)
+                    .delete(`https://service-review-system-server-drab.vercel.app/reviews/${id}`)
                     .then(() => {
                         setReviews(reviews.filter((review) => review._id !== id));
                         Swal.fire('Deleted!', 'Your review has been deleted.', 'success');
@@ -53,7 +53,7 @@ const MyReviews = () => {
             rating: parseFloat(e.target.rating.value),
         };
         axios
-            .put(`http://localhost:3000/updateReviews/${selectedReview._id}`, updatedReview)
+            .put(`https://service-review-system-server-drab.vercel.app/updateReviews/${selectedReview._id}`, updatedReview)
             .then(() => {
                 setReviews((prev) =>
                     prev.map((review) =>

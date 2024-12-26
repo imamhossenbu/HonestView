@@ -9,7 +9,7 @@ const FeaturedServices = () => {
 
     useEffect(() => {
         axios
-            .get('http://localhost:3000/services')
+            .get('https://service-review-system-server-drab.vercel.app/services')
             .then((res) => setData(res.data))
             .catch((err) => console.error(err));
     }, []);

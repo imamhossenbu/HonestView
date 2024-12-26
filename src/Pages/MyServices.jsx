@@ -20,7 +20,7 @@ const MyServices = () => {
     useEffect(() => {
         if (user?.email) {
             axios
-                .get(`http://localhost:3000/servicesByEmail?email=${user.email}`)
+                .get(`https://service-review-system-server-drab.vercel.app/servicesByEmail?email=${user.email}`)
                 .then((res) => {
                     console.log(res.data);
                     setServices(res.data);
@@ -42,7 +42,7 @@ const MyServices = () => {
             confirmButtonText: "Yes, delete it!",
         }).then((result) => {
             if (result.isConfirmed) {
-                axios.delete(`http://localhost:3000/services/${id}`)
+                axios.delete(`https://service-review-system-server-drab.vercel.app/services/${id}`)
                     .then((data) => {
                         if (data.deletedCount > 0) {
                             Swal.fire({
@@ -150,7 +150,7 @@ const MyServices = () => {
                                     price: parseFloat(formData.get('price')),
                                 };
                                 axios
-                                    .put(`http://localhost:3000/updateServices/${selectedService._id}`, updatedService)
+                                    .put(`https://service-review-system-server-drab.vercel.app/updateServices/${selectedService._id}`, updatedService)
                                     .then(() => {
                                         setServices((prevServices) =>
                                             prevServices.map((service) =>

@@ -18,7 +18,7 @@ const ServiceDetails = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/reviews/${service._id}`)
+      .get(`https://service-review-system-server-drab.vercel.app/reviews/${service._id}`)
       .then((res) => setReviews(res.data))
       .catch((err) => console.error(err));
   }, [service._id]);
@@ -40,7 +40,7 @@ const ServiceDetails = () => {
     };
 
     axios
-      .post('http://localhost:3000/reviews', newReview)
+      .post('https://service-review-system-server-drab.vercel.app/reviews', newReview)
       .then((res) => {
         if (res.data.insertedId) {
           setReviews((prev) => [...prev, newReview]);

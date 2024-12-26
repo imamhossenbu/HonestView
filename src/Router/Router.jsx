@@ -46,12 +46,12 @@ export const Router = createBrowserRouter([
         {
           path:'/service-details/:id',
           element:<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>,
-          loader:({params})=>fetch(`http://localhost:3000/services/${params.id}`)
+          loader:({params})=>fetch(`https://service-review-system-server-drab.vercel.app/services/${params.id}`)
         },
         {
           path:'/my-services',
           element:<PrivateRoute><MyServices></MyServices></PrivateRoute>,
-        // loader:({params})=>fetch(`http://localhost:3000/services/${params.email}`)
+        // loader:({params})=>fetch(`https://service-review-system-server-drab.vercel.app/services/${params.email}`)
         }
       ]
     },

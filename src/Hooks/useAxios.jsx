@@ -4,7 +4,7 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { useNavigate } from "react-router-dom";
 
 export const axiosSecure = axios.create({
-    baseURL: "http://localhost:3000",
+    baseURL: "https://service-review-system-server-drab.vercel.app",
     withCredentials: true,
 });
 
@@ -23,7 +23,7 @@ const useAxios = () => {
             }
         })
     }, [logOut,navigate])
-    
+
     return axiosSecure;
 
 }

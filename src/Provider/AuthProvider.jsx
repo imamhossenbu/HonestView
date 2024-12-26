@@ -77,14 +77,14 @@ const AuthProvider = ({ children }) => {
                 if (currentUser?.email) {
                     setUser(currentUser);
                     await axios.post(
-                        "http://localhost:3000/jwt",
+                        "https://service-review-system-server-drab.vercel.app/jwt",
                         { email: currentUser?.email },
                         { withCredentials: true }
                     );
                 } else {
                     setUser(null);
                     await axios.post(
-                        "http://localhost:3000/logout",
+                        "https://service-review-system-server-drab.vercel.app/logout",
                         {},
                         { withCredentials: true }
                     );

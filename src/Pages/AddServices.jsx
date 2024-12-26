@@ -25,7 +25,7 @@ const AddServices = () => {
             addedDate: new Date().toISOString(),
             userEmail: user?.email,
         };
-        axios.post('http://localhost:3000/services', service)
+        axios.post('https://service-review-system-server-drab.vercel.app/services', service)
         .then(res => {
             if(res.data.insertedId){
                 toast.success("Service added successfully!");

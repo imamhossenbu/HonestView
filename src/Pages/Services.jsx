@@ -23,7 +23,7 @@ const Services = () => {
     useEffect(() => {
         const fetchAllJobs = async () => {
             try {
-                const { data } = await axios.get(`http://localhost:3000/servicesAll?filter=${filter}&search=${search}`);
+                const { data } = await axios.get(`https://service-review-system-server-drab.vercel.app/servicesAll?filter=${filter}&search=${search}`);
                 setServices(data);
             } catch (error) {
                 console.error('Error fetching services:', error);
