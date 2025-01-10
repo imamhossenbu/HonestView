@@ -10,6 +10,7 @@ import PrivateRoute from "./PrivateRoute";
 import ServiceDetails from "../Pages/ServiceDetails";
 import MyServices from "../Pages/MyServices";
 import ErrorPage from "../Pages/ErrorPage";
+import ContactUs from "../Pages/ContactUs";
 
 
 
@@ -33,7 +34,7 @@ export const Router = createBrowserRouter([
         },
         {
           path:'services',
-          element:<PrivateRoute><Services></Services></PrivateRoute>
+          element:<Services></Services>
         },
         {
           path:'/add-service',
@@ -46,12 +47,16 @@ export const Router = createBrowserRouter([
         {
           path:'/service-details/:id',
           element:<PrivateRoute><ServiceDetails></ServiceDetails></PrivateRoute>,
-          loader:({params})=>fetch(`https://service-review-system-server-drab.vercel.app/services/${params.id}`)
+          loader:({params})=>fetch(`${import.meta.env.VITE_url}/services/${params.id}`)
         },
         {
           path:'/my-services',
           element:<PrivateRoute><MyServices></MyServices></PrivateRoute>,
-        // loader:({params})=>fetch(`https://service-review-system-server-drab.vercel.app/services/${params.email}`)
+        // loader:({params})=>fetch(`${import.meta.env.VITE_url}/services/${params.email}`)
+        },
+        {
+          path:'/contact',
+          element:<ContactUs></ContactUs>
         }
       ]
     },

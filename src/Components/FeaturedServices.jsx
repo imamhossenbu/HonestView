@@ -9,13 +9,13 @@ const FeaturedServices = () => {
 
     useEffect(() => {
         axios
-            .get('https://service-review-system-server-drab.vercel.app/services')
+            .get(`${import.meta.env.VITE_url}/services`)
             .then((res) => setData(res.data))
             .catch((err) => console.error(err));
     }, []);
 
     return (
-        <div className="pt-40 pb-10 px-4 lg:px-16 max-w-6xl mx-auto">
+        <div className="pt-40 pb-10 px-4 lg:px-16 max-w-7xl mx-auto">
             <h2 className="text-3xl font-bold text-center mb-8">
                 Featured Services
             </h2>

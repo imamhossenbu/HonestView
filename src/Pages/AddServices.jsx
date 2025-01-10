@@ -25,7 +25,7 @@ const AddServices = () => {
             addedDate: new Date().toISOString(),
             userEmail: user?.email,
         };
-        axios.post('https://service-review-system-server-drab.vercel.app/services', service)
+        axios.post('${import.meta.env.VITE_url}/services', service)
         .then(res => {
             if(res.data.insertedId){
                 toast.success("Service added successfully!");

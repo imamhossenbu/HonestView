@@ -1,15 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import CountUp from 'react-countup'; // Ensure to import CountUp here
+import { AuthContext } from '../Provider/AuthProvider';
 
 const Services = () => {
     const [stats, setStats] = useState({
         servicesCount: 0,
         reviewsCount: 0,
-        usersCount: 0,
+        emailCount: 0,
     });
+    const { user } = useContext(AuthContext)
     const [services, setServices] = useState([]);
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState('');
@@ -29,8 +31,9 @@ const Services = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const { data } = await axios.get('https://service-review-system-server-drab.vercel.app/count'); // Make sure this URL matches your backend
+                const { data } = await axios.get(`${import.meta.env.VITE_url}/count`);
                 setStats(data);
+                console.log(data);
             } catch (error) {
                 console.error('Error fetching stats:', error);
             }
@@ -38,31 +41,32 @@ const Services = () => {
         fetchStats();
     }, []);
 
+    
+
+   
     useEffect(() => {
         const fetchAllJobs = async () => {
             try {
-                const { data } = await axios.get(`https://service-review-system-server-drab.vercel.app/servicesAll?filter=${filter}&search=${search}`);
+                const { data } = await axios.get(`${import.meta.env.VITE_url}/servicesAll?filter=${filter}&search=${search}`);
                 setServices(data);
             } catch (error) {
                 console.error('Error fetching services:', error);
             }
         };
-        fetchAllJobs();
+        fetchAllJobs(); 
     }, [filter, search]);
 
-    console.log(filter, search);
-
     return (
-        <div className="max-w-5xl mx-auto my-20 px-4">
+        <div className="max-w-6xl mx-auto my-20 px-4">
 
-            <div className="stats-container max-w-5xl mx-auto my-20 px-4">
+            <div className="stats-container max-w-6xl mx-auto my-20 ">
                 <h2 className="text-3xl font-bold text-center mb-8">Platform Statistics</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
                     {/* Services Count */}
                     <div className="stat-item text-center p-6 bg-white shadow-md rounded-lg">
                         <h3 className="text-xl font-semibold mb-2">Services</h3>
                         <p className="text-2xl font-bold">
-                            <CountUp end={stats.servicesCount} duration={2} />
+                            <CountUp end={stats?.servicesCount} duration={2} />
                         </p>
                     </div>
 
@@ -70,7 +74,15 @@ const Services = () => {
                     <div className="stat-item text-center p-6 bg-white shadow-md rounded-lg">
                         <h3 className="text-xl font-semibold mb-2">Reviews</h3>
                         <p className="text-2xl font-bold">
-                            <CountUp end={stats.reviewsCount} duration={2} />
+                            <CountUp end={stats?.reviewsCount} duration={2} />
+                        </p>
+                    </div>
+
+                    {/* User count */}
+                    <div className="stat-item text-center p-6 bg-white shadow-md rounded-lg">
+                        <h3 className="text-xl font-semibold mb-2">Users</h3>
+                        <p className="text-2xl font-bold">
+                            <CountUp end={stats.emailCount} duration={2} />
                         </p>
                     </div>
                 </div>

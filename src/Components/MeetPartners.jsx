@@ -36,8 +36,8 @@ const partners = [
 
 const MeetPartners = () => {
   return (
-    <section className="py-16 mt-10 max-w-5xl mx-auto">
-      <div className="container mx-auto text-center">
+    <section className="py-16 mt-10 max-w-6xl mx-auto">
+      <div className="  text-center">
         <motion.h2
           initial={{ opacity: 0, x:900 }}
           animate={{ opacity: 1 , x:0}}

@@ -5,6 +5,8 @@ import FeaturedServices from './FeaturedServices';
 import CallToAction from './CallToAction';
 import About from './About';
 import { Helmet } from 'react-helmet';
+import Testimonials from './Testimonials';
+import FAQSection from './FAQSection';
 
 
 const Home = () => {
@@ -18,6 +20,8 @@ const Home = () => {
             <FeaturedServices></FeaturedServices>
             <MeetPartners></MeetPartners>
             <About></About>
+            <Testimonials></Testimonials>
+            <FAQSection></FAQSection>
             <CallToAction></CallToAction>
         </div>
     );

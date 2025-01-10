@@ -4,7 +4,7 @@ import { FaUsers, FaHandshake, FaChartLine } from "react-icons/fa";
 const About = () => {
   return (
     <div className="bg-gray-100 py-12">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -19,7 +19,7 @@ const About = () => {
             Discover who we are and why we stand out in providing the best service review platform.
           </p>
         </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {/* Card 1 */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}

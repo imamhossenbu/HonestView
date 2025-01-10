@@ -57,30 +57,34 @@ const Footer = () => {
           </p>
           <div className="flex space-x-4 mt-4">
             <a
-              href="#"
+              href="https://www.facebook.com/imamhossainbu/"
               className="text-gray-400 hover:text-white text-2xl"
               aria-label="Facebook"
+              target="_blank"
             >
               <FaFacebook />
             </a>
             <a
-              href="#"
+              href="https://x.com/imamhossenbu"
               className="text-gray-400 hover:text-white text-2xl"
               aria-label="Twitter"
+              target="_blank"
             >
               <FaTwitter />
             </a>
             <a
-              href="#"
+              href="https://www.instagram.com/imam62310/"
               className="text-gray-400 hover:text-white text-2xl"
               aria-label="Instagram"
+              target="_blank"
             >
               <FaInstagram />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/imam-hossen-ub/"
               className="text-gray-400 hover:text-white text-2xl"
               aria-label="LinkedIn"
+              target="_blank"
             >
               <FaLinkedin />
             </a>

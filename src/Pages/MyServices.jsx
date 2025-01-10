@@ -7,28 +7,30 @@ import Swal from 'sweetalert2';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
+import useAxios from '../Hooks/useAxios';
 
 
 const MyServices = () => {
+    const axiosSecure = useAxios();
     const navigate = useNavigate();
     const { user } = useContext(AuthContext);
     const [services, setServices] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedService, setSelectedService] = useState(null);
-    console.log(user.email);
 
     useEffect(() => {
         if (user?.email) {
-            axios
-                .get(`https://service-review-system-server-drab.vercel.app/servicesByEmail?email=${user.email}`)
+            axiosSecure
+                .get(`/servicesByEmail?email=${user.email}`)
                 .then((res) => {
-                    console.log(res.data);
                     setServices(res.data);
+                    console.log(res.data);
                 })
                 .catch((err) => console.error(err));
         }
     }, [user?.email]);
 
+console.log(user.email);
 
 
     const handleDelete = (id) => {
@@ -42,17 +44,17 @@ const MyServices = () => {
             confirmButtonText: "Yes, delete it!",
         }).then((result) => {
             if (result.isConfirmed) {
-                axios.delete(`https://service-review-system-server-drab.vercel.app/services/${id}`)
+                axios.delete(`${import.meta.env.VITE_url}/services/${id}`)
                     .then((data) => {
-                        if (data.deletedCount > 0) {
+                        if (data.data.deletedCount > 0) {
                             Swal.fire({
                                 title: "Deleted!",
                                 text: "Your favorite has been deleted.",
                                 icon: "success",
                             });
-                            setServices((prev) => prev.filter((service) => service._id !== _id));
+                            setServices((prev) => prev.filter((service) => service._id !== id));
                         } else {
-                            toast.error("Failed to delete the favorite movie.");
+                            toast.error("Failed to delete the services.");
                         }
                     })
                     .catch((err) => toast.error("An error occurred. Please try again."));
@@ -150,7 +152,7 @@ const MyServices = () => {
                                     price: parseFloat(formData.get('price')),
                                 };
                                 axios
-                                    .put(`https://service-review-system-server-drab.vercel.app/updateServices/${selectedService._id}`, updatedService)
+                                    .put(`${import.meta.env.VITE_url}/updateServices/${selectedService._id}`, updatedService)
                                     .then(() => {
                                         setServices((prevServices) =>
                                             prevServices.map((service) =>

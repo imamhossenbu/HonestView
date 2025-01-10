@@ -20,7 +20,7 @@ const Banner = () => {
             keyboard={true}
             loop={true}
             modules={[Navigation, Pagination, Mousewheel, Keyboard]}
-            className="mySwiper max-w-5xl mx-auto "
+            className="mySwiper"
         >
             {/* Slide 1 */}
             <SwiperSlide className="h-[500px] bg-cover bg-center bg-[url('https://i.postimg.cc/Bn8kSvws/pexels-artempodrez-4492135.jpg')]">

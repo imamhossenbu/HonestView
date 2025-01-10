@@ -4,25 +4,29 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { useNavigate } from "react-router-dom";
 
 export const axiosSecure = axios.create({
-    baseURL: "https://service-review-system-server-drab.vercel.app",
+    baseURL: process.env.NODE_ENV === "development"
+        ? `${import.meta.env.VITE_url}`
+        : "https://service-review-system-server-drab.vercel.app",
     withCredentials: true,
 });
 
 
 const useAxios = () => {
-    const { logOut } = useContext(AuthContext);
+    const { logout } = useContext(AuthContext);
     const navigate = useNavigate();
 
     useEffect(() => {
-        axiosSecure.interceptors.response.use(res => {
-            return res;
-        }, error => {
-            if (error.response.status === 401 || error.response.status === 403) {
-                logOut();
-                navigate('login');
+         axiosSecure.interceptors.response.use(
+            (res) => res,
+            async(error) => {
+                if (error.response && (error.response.status === 401 || error.response.status === 403)) {
+                    await logout();
+                    navigate('/login', { replace: true });
+                }
+                return Promise.reject(error); 
             }
-        })
-    }, [logOut,navigate])
+        );
+    }, [logout, navigate]);
 
     return axiosSecure;
 
